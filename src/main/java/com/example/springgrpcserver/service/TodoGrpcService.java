@@ -143,7 +143,7 @@ public class TodoGrpcService extends TodoServiceGrpc.TodoServiceImplBase {
             }
 
             TodoResponse response = TodoResponse.newBuilder()
-                .setTodo(todoMapper.toProto(todoOpt.get()))
+                .setTodo(todoMapper.toProto(todoOpt.orElseThrow()))
                 .build();
 
             responseObserver.onNext(response);
@@ -243,7 +243,7 @@ public class TodoGrpcService extends TodoServiceGrpc.TodoServiceImplBase {
                 return;
             }
 
-            TodoEntity entity = todoOpt.get();
+            TodoEntity entity = todoOpt.orElseThrow();
 
             // Update only fields that are set in the request
             // hasXxx() methods are generated for optional fields
